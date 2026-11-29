@@ -5,7 +5,7 @@
 #define LOG() SDL_LogCritical(SDL_LOG_CATEGORY_ERROR, "Fix:- %s", SDL_GetError())
 #define LOGARGS(x) SDL_LogCritical(SDL_LOG_CATEGORY_ERROR, "Fix:- %s", x)
 
-void cpRun();
+void cpRun(int argc, char* argv[]);
 void cpQuit();
 int cpGetW();
 int cpGetH();

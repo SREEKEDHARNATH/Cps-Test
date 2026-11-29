@@ -1,6 +1,6 @@
 #include "window.hpp"
 
-int main(){
-    cpRun();
+int main(int argc, char* argv[]){
+    cpRun(argc,argv);
     cpQuit();
 }
