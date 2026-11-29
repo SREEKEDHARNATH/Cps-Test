@@ -144,7 +144,7 @@ struct cpsSystem{
 };
 struct customval{
     int max=100;
-    int cur=0;
+    int cur=1;
     int min=1;
     cpImage up;
     cpImage down;
@@ -175,7 +175,7 @@ struct customval{
         SDL_Rect mouse = {cpMGetX(),cpMGetY(),1,1};
         bool shift=cpKIsDown(SDLK_LSHIFT);
         if (SDL_HasIntersection(&mouse, &up.r) && cpMIsPressed(SDL_BUTTON_LEFT)){
-            if (cur<=max && (shift ? cur+5<=max : true)){
+            if (cur<max && (shift ? (cur+5)<max : true)){
                 cur+=(shift ? 5 : 1);
                 txt.set(f, std::to_string(cur).c_str());
                 txt.i.r.x=up.r.x-80;
@@ -183,7 +183,7 @@ struct customval{
             }
         }
         else if (SDL_HasIntersection(&mouse, &down.r) && cpMIsPressed(SDL_BUTTON_LEFT)){
-            if (cur>=min && (shift ? cur-5>=min : true)){
+            if (cur>min && (shift ? (cur-5)>min : true)){
                 cur-=(shift ? 5 : 1);
                 txt.set(f, std::to_string(cur).c_str());
                 txt.i.r.x=up.r.x-80;
@@ -240,6 +240,7 @@ void cpRun(int argc, char* argv[]){
     time[3].set(f, "Custom", 400, 600, 1,true);
     customval cv(f,600,600);
     cv.cur=1;
+    cv.min=1;
     cpText ac(f,"Cps:-");
     ac.i.r.x=730;
     ac.i.r.y=615;
