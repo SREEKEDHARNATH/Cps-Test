@@ -1,4 +1,4 @@
-#Cps Test
+# Cps Test
 
 ## Description
 This is a cps test app where you test your ability for cps in mouse buttons or certain keyboard keys.
